@@ -6,5 +6,7 @@ Vývoj NETLET HIKO je v letech 2023 - 2027 podpořen z programu NAKI Ministerstv
 
 Na vývoji spolupracují Filosofický ústav AV ČR, v. v. i., Knihovna AV ČR, v. v. i., Masarykův ústav a Archiv AV ČR, v. v. i., Ústav pro českou literaturu AV ČR, v. v. i. a Památník národního písemnictví.
 
+Uživatelské rozhraní pro přístup do korespondenčních souborů, jejich analýzy a vizualizace je k dispozici prostřednictvím aplikace NETLET Analysis and Visualization. https://github.com/LIBCAS/NETLET-Analysis-and-Visualization
+
 Informace o instalaci a dokumentace je na [https://github.com/LIBCAS/hiko/wiki/HIKO-software-pro-evidenci-historick%C3%A9-korespondence](https://github.com/LIBCAS/NETLET-HIKO/wiki)
 
