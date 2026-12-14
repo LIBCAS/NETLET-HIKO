@@ -8,5 +8,5 @@ Na vývoji spolupracují Filosofický ústav AV ČR, v. v. i., Knihovna AV ČR, 
 
 Uživatelské rozhraní pro přístup do korespondenčních souborů vytvářených prostřednictvím NETLET HIKO, jejich analýzy a vizualizace jsou k dispozici prostřednictvím aplikace NETLET Analysis and Visualization. https://github.com/LIBCAS/NETLET-Analysis-and-Visualization
 
-Informace o instalaci a dokumentace je na [https://github.com/LIBCAS/hiko/wiki/HIKO-software-pro-evidenci-historick%C3%A9-korespondence](https://github.com/LIBCAS/NETLET-HIKO/wiki)
+Informace o instalaci a dokumentace je na [https://github.com/LIBCAS/NETLET-HIKO/wiki](https://github.com/LIBCAS/NETLET-HIKO/wiki)
 
