@@ -1,5 +1,6 @@
 <div>
     @php
+        $helpPrefix = $globalMode ? "global_identity" : "identity";
         $resolvedProfessionFieldKey = $professionFieldKey ?? ($globalMode ? 'professions' : 'profession');
         $resolvedProfessionRoute = $professionRoute ?? 'ajax.professions';
         $resolvedProfessionRouteParams = $professionRouteParams ?? [];
@@ -8,7 +9,7 @@
 
     <div class="space-y-6">
         <div>
-            <x-label for="type" :value="__('hiko.type')" />
+            <x-label :help="$helpPrefix . '.type'" for="type" :value="__('hiko.type')" />
             <x-select wire:model.live="identityType" id="type" class="block w-full mt-1" name="type" required>
                 @foreach ($types as $type)
                 <option value="{{ $type }}">
@@ -23,7 +24,7 @@
         @if ($identityType === 'person')
         <div class="space-y-6">
             <div class="required">
-                <x-label for="surname" :value="__('hiko.surname')" />
+                <x-label :help="$helpPrefix . '.surname'" for="surname" :value="__('hiko.surname')" />
                 <x-input x-model="surname" id="surname" class="block w-full mt-1" type="text" name="surname"
                     x-on:change="fullName = surname + ' ' + forename" :value="old('surname', $identity->surname)"
                     required />
@@ -32,7 +33,7 @@
                 @enderror
             </div>
             <div>
-                <x-label for="forename" :value="__('hiko.forename')" />
+                <x-label :help="$helpPrefix . '.forename'" for="forename" :value="__('hiko.forename')" />
                 <x-input x-model="forename" id="forename" class="block w-full mt-1" type="text" name="forename"
                     x-on:change="fullName = surname + ' ' + forename" :value="old('forename', $identity->forename)" />
                 @error('forename')
@@ -40,14 +41,14 @@
                 @enderror
             </div>
             <div>
-                <x-label for="general_name_modifier" :value="__('hiko.general_name_modifier')" />
+                <x-label :help="$helpPrefix . '.general_name_modifier'" for="general_name_modifier" :value="__('hiko.general_name_modifier')" />
                 <x-input id="general_name_modifier" class="block w-full mt-1" type="text" name="general_name_modifier" :value="old('general_name_modifier', $identity->general_name_modifier)" />
             </div>
             <x-alert-similar-names />
-            <livewire:related-names :related_names="$identity->related_names" />
+            <livewire:related-names :helpPrefix="$helpPrefix" :related_names="$identity->related_names" />
             <div class="flex space-x-6">
                 <div>
-                    <x-label for="birth_year" :value="__('hiko.birth_year')" />
+                    <x-label :help="$helpPrefix . '.birth_year'" for="birth_year" :value="__('hiko.birth_year')" />
                     <x-input id="birth_year" class="block w-full mt-1" type="text" name="birth_year"
                         :value="old('birth_year', $identity->birth_year)" />
                     @error('birth_year')
@@ -55,7 +56,7 @@
                     @enderror
                 </div>
                 <div>
-                    <x-label for="death_year" :value="__('hiko.death_year')" />
+                    <x-label :help="$helpPrefix . '.death_year'" for="death_year" :value="__('hiko.death_year')" />
                     <x-input id="death_year" class="block w-full mt-1" type="text" name="death_year"
                         :value="old('death_year', $identity->death_year)" />
                     @error('death_year')
@@ -64,10 +65,10 @@
                 </div>
             </div>
             <div>
-                <x-nationality-picker :identity="$identity" />
+                <x-nationality-picker :help="$helpPrefix . '.nationalities'" :identity="$identity" />
             </div>
             <div>
-                <x-label for="gender" :value="__('hiko.gender')" />
+                <x-label :help="$helpPrefix . '.gender'" for="gender" :value="__('hiko.gender')" />
                 <x-input id="gender" class="block w-full mt-1" type="text" name="gender" :value="old('gender', $identity->gender)" />
                 @error('gender')
                 <div class="text-red-600">{{ $message }}</div>
@@ -78,7 +79,7 @@
                     <livewire:repeated-select
                         :items="$selectedReligions"
                         fieldLabel="{{ __('hiko.religion') }}"
-                        fieldKey="religions"
+                        :helpKey="$helpPrefix . '.religions'" fieldKey="religions"
                         route="ajax.religions" />
                 </div>
             @endif
@@ -86,7 +87,7 @@
                 <livewire:repeated-select
                     :items="$selectedProfessions"
                     :fieldLabel="$resolvedProfessionLabel"
-                    :fieldKey="$resolvedProfessionFieldKey"
+                    :helpKey="$helpPrefix . '.professions'" :fieldKey="$resolvedProfessionFieldKey"
                     :route="$resolvedProfessionRoute"
                     :routeParams="$resolvedProfessionRouteParams" />
 
@@ -101,7 +102,7 @@
         </div>
         @else
         <div class="required">
-            <x-label for="name" :value="__('hiko.title')" />
+            <x-label :help="$helpPrefix . '.name'" for="name" :value="__('hiko.title')" />
             <x-input x-model="name" x-on:change="fullName = name" id="name"
                 class="block w-full mt-1" type="text" name="name" :value="old('name', $identity->name)" required />
             @error('name')

@@ -8,7 +8,10 @@
         x-data="religionManager()"
         x-init="init()"
     >
-        <h1 class="text-2xl font-semibold mb-4">{{ __('hiko.religions') }}</h1>
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
+            <h1 class="text-2xl font-semibold">{{ __('hiko.religions') }}</h1>
+            <x-field-help-link family="religions" />
+        </div>
 
         {{-- Religion Creation Modal --}}
         @livewire('religion-create-modal')
@@ -56,8 +59,12 @@
                 >
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-sm font-medium mb-1">{{ __('hiko.czech') }}</label>
+                            <div class="mb-1 flex items-center gap-1">
+                                <label for="religion-name-cs" class="block text-sm font-medium">{{ __('hiko.czech') }}</label>
+                                <x-field-help field="religion.cs" target="religion-name-cs" />
+                            </div>
                             <input
+                                id="religion-name-cs"
                                 x-model="translations.cs"
                                 type="text"
                                 class="form-input w-full"
@@ -65,8 +72,12 @@
                             >
                         </div>
                         <div>
-                            <label class="block text-sm font-medium mb-1">{{ __('hiko.english') }}</label>
+                            <div class="mb-1 flex items-center gap-1">
+                                <label for="religion-name-en" class="block text-sm font-medium">{{ __('hiko.english') }}</label>
+                                <x-field-help field="religion.en" target="religion-name-en" />
+                            </div>
                             <input
+                                id="religion-name-en"
                                 x-model="translations.en"
                                 type="text"
                                 class="form-input w-full"

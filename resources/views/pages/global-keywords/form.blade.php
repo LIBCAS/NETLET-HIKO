@@ -24,7 +24,7 @@
 
                 <!-- CS Field -->
                 <div>
-                    <x-label for="cs" value="CS" />
+                    <x-label help="global_keyword.cs" for="cs" value="CS" />
                     <x-input id="cs" class="block w-full mt-1" type="text" name="cs" :value="old('cs', $keyword->getTranslation('name', 'cs', false) ?? '')"
                         x-on:change="search = $el.value" required />
                     @error('cs')
@@ -34,7 +34,7 @@
 
                 <!-- EN Field -->
                 <div>
-                    <x-label for="en" value="EN" />
+                    <x-label help="global_keyword.en" for="en" value="EN" />
                     <x-input id="en" class="block w-full mt-1" type="text" name="en" :value="old('en', $keyword->getTranslation('name', 'en', false) ?? '')"
                         x-on:change="search = $el.value" required />
                     @error('en')
@@ -47,7 +47,7 @@
 
                 <!-- Category Dropdown -->
                 <div class="required">
-                    <x-label for="category_id" :value="__('hiko.category')" />
+                    <x-label help="global_keyword.category_id" for="category_id" :value="__('hiko.category')" />
                     <x-select name="category_id" id="category" class="block w-full mt-1" x-data="ajaxChoices({ url: '{{ route('ajax.global.keywords.category') }}', element: $el })"
                         x-init="initSelect()" required>
                         <option value="">{{ __('hiko.select_category') }}</option>

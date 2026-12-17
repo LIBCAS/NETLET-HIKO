@@ -1,6 +1,7 @@
-@props(['identity'])
+@use('App\Models\Nationality')
+@props(['identity', 'help' => null])
 @php
-    $options = \App\Models\Nationality::orderedForLocale()->map(fn($n) => ['id' => (string)$n->id, 'label' => $n->bilingualLabel()]);
+    $options = Nationality::orderedForLocale()->map(fn($n) => ['id' => (string)$n->id, 'label' => $n->bilingualLabel()]);
     $rawSelected = old('nationalities', $identity->exists ? $identity->nationalities->pluck('id')->all() : []);
     $selected = collect(is_array($rawSelected) ? $rawSelected : [])->filter(fn($id) => is_int($id) || (is_string($id) && ctype_digit($id)))->map(fn($id) => (string)$id)->unique()->values()->all();
 @endphp
@@ -48,7 +49,7 @@
             this.rows.splice(target, 0, row);
         }
     }">
-    <h3 class="text-lg font-semibold">{{ __('hiko.nationalities') }}</h3>
+    <h3 class="text-lg font-semibold">{{ __('hiko.nationalities') }} <x-field-help :field="$help" /></h3>
     <input type="hidden" name="nationalities_present" value="1">
 
     @error('nationalities') <div class="text-red-600 text-sm rounded-md bg-red-50 p-2">{{ $message }}</div> @enderror

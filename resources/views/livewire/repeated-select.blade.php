@@ -1,6 +1,6 @@
 <div>
     <div class="p-4 space-y-4 bg-white rounded-lg shadow-md border border-gray-200" wire:loading.class="opacity-75">
-        <h3 class="text-lg font-semibold">{{ $fieldLabel }}</h3>
+        <h3 class="text-lg font-semibold">{{ $fieldLabel }} <x-field-help :field="$helpKey" /></h3>
 
         @error($fieldKey)
             <div class="text-red-600 text-sm rounded-md bg-red-50 p-2">{{ $message }}</div>

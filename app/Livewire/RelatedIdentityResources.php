@@ -6,6 +6,7 @@ use Livewire\Component;
 
 class RelatedIdentityResources extends Component
 {
+    public string $helpPrefix = 'identity';
     public $resources;
 
     public function addItem()

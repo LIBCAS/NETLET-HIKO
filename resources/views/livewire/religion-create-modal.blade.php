@@ -40,10 +40,13 @@
 
                         {{-- Parent Religion Selector --}}
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">
-                                {{ __('hiko.parent_religion') }}
-                                <span class="text-gray-500 font-normal">({{ __('hiko.optional') }})</span>
-                            </label>
+                            <div class="mb-1 flex items-center gap-1">
+                                <label class="block text-sm font-medium text-gray-700">
+                                    {{ __('hiko.parent_religion') }}
+                                    <span class="text-gray-500 font-normal">({{ __('hiko.optional') }})</span>
+                                </label>
+                                <x-field-help field="religion.parent" />
+                            </div>
                             <div
                                 x-data="parentReligionSelect()"
                                 x-init="init()"
@@ -135,9 +138,12 @@
 
                         {{-- Czech Name --}}
                         <div class="required">
-                            <label for="nameCzech" class="block text-sm font-medium text-gray-700 mb-1">
-                                {{ __('hiko.name_in_czech') }}
-                            </label>
+                            <div class="mb-1 flex items-center gap-1">
+                                <label for="nameCzech" class="block text-sm font-medium text-gray-700">
+                                    {{ __('hiko.name_in_czech') }}
+                                </label>
+                                <x-field-help field="religion.cs" target="nameCzech" />
+                            </div>
                             <input
                                 type="text"
                                 id="nameCzech"
@@ -151,9 +157,12 @@
 
                         {{-- English Name --}}
                         <div class="required">
-                            <label for="nameEnglish" class="block text-sm font-medium text-gray-700 mb-1">
-                                {{ __('hiko.name_in_english') }}
-                            </label>
+                            <div class="mb-1 flex items-center gap-1">
+                                <label for="nameEnglish" class="block text-sm font-medium text-gray-700">
+                                    {{ __('hiko.name_in_english') }}
+                                </label>
+                                <x-field-help field="religion.en" target="nameEnglish" />
+                            </div>
                             <input
                                 type="text"
                                 id="nameEnglish"

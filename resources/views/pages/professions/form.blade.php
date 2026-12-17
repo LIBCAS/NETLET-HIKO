@@ -1,3 +1,5 @@
+@use('App\Models\ProfessionCategory')
+@use('App\Models\GlobalProfessionCategory')
 <x-app-layout :title="$title">
     <x-success-alert />
     @if (!empty($profession?->id))
@@ -17,7 +19,7 @@
                     @method($method)
                 @endisset
                 <div>
-                    <x-label for="cs" value="CS" />
+                    <x-label help="profession.cs" for="cs" value="CS" />
                     <x-input id="cs" class="block w-full mt-1" type="text" name="cs" :value="old('cs', isset($profession) ? $profession->translations['name']['cs'] ?? null : null)"
                         x-on:change="search = $el.value" required />
                     @error('cs')
@@ -25,7 +27,7 @@
                     @enderror
                 </div>
                 <div>
-                    <x-label for="en" value="EN" />
+                    <x-label help="profession.en" for="en" value="EN" />
                     <x-input id="en" class="block w-full mt-1" type="text" name="en" :value="old('en', isset($profession) ? $profession->translations['name']['en'] ?? null : null)"
                         x-on:change="search = $el.value" required />
                     @error('en')
@@ -36,14 +38,14 @@
 
                 <!-- Category Dropdown -->
                 <div class="required">
-                    <x-label for="category" :value="__('hiko.category')" />
+                    <x-label help="profession.category" for="category" :value="__('hiko.category')" />
                     <x-select name="profession_category_id" id="category" class="block w-full mt-1" x-data="ajaxChoices({ url: '{{ route('ajax.professions.category') }}', element: $el })"
                         x-init="initSelect()" required>
                         <option value="">{{ __('hiko.select_category') }}</option>
                         @foreach ($availableCategories as $availableCategory)
                             @if (
-                                (tenancy()->initialized && $availableCategory instanceof \App\Models\ProfessionCategory) ||
-                                    (!tenancy()->initialized && $availableCategory instanceof \App\Models\GlobalProfessionCategory))
+                                (tenancy()->initialized && $availableCategory instanceof ProfessionCategory) ||
+                                    (!tenancy()->initialized && $availableCategory instanceof GlobalProfessionCategory))
                                 <option value="{{ $availableCategory->id }}"
                                     {{ old('profession_category_id', isset($profession) ? $profession->profession_category_id ?? null : null) == $availableCategory->id ? 'selected' : '' }}>
                                     {{ $availableCategory->getTranslation('name', app()->getLocale()) }}

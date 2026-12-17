@@ -39,7 +39,7 @@
                     initialValue: '{{ old('global_identity_id', $selectedGlobalIdentity['value'] ?? '') }}',
                     initialLabel: @js($selectedGlobalIdentity['label'] ?? ''),
                 })" class="space-y-2">
-                    <x-label for="global_identity_search" :value="__('hiko.global_identity')" />
+                    <x-label help="identity.global_identity_id" for="global_identity_search" :value="__('hiko.global_identity')" />
                     <input type="hidden" name="global_identity_id" x-model="selectedValue">
 
                     <div class="relative">
@@ -73,10 +73,10 @@
                     @enderror
                 </div>
 
-                <livewire:related-identity-resources :resources="$identity->related_identity_resources" />
+                <livewire:related-identity-resources helpPrefix="identity" :resources="$identity->related_identity_resources" />
 
                 <div>
-                    <x-label for="note" :value="__('hiko.note')" />
+                    <x-label help="identity.note" for="note" :value="__('hiko.note')" />
                     <x-textarea name="note" id="note" rows="3"
                         class="block w-full mt-1" style="min-height: 90px;">{{ old('note', $identity->note) }}</x-textarea>
                     @error('note')

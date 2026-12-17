@@ -1,4 +1,7 @@
 <x-app-layout :title="$title">
+    @cannot('manage-metadata')
+        <div class="mb-4"><x-field-help-link family="keywords" /></div>
+    @endcannot
     <x-success-alert />
 
     <!-- Keywords Section -->
@@ -14,6 +17,7 @@
                 <x-loading-link href="{{ route('keywords.export') }}">
                     {{ __('hiko.export') }}
                 </x-loading-link>
+                <x-field-help-link family="keywords" />
                 <x-loading-link href="{{ route('keywords.validation') }}">
                     {{ __('hiko.input_control') }}
                 </x-loading-link>

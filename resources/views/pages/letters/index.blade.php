@@ -43,6 +43,7 @@
                         @endif
                     </div>
                 </x-dropdown>
+                <x-field-help-link family="letters" />
 
                 @can('manage-users')
                     <x-dropdown label="{{ __('hiko.copy_to') }}" class="font-semibold" :alignRight="false">

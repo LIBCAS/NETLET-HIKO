@@ -7,6 +7,7 @@ return [
 
     // Resource type => required ability
     'abilities' => [
+        'field_help_edit' => 'manage-users',
         'identity_edit' => 'manage-metadata',
         'identity_local_merge' => 'manage-metadata',
         'identity_global_merge' => 'manage-users',

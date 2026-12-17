@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Services\FieldHelpResolver;
 use App\Models\TenantMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Illuminate\Support\ServiceProvider;
@@ -20,6 +21,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
+        $this->app->scoped(FieldHelpResolver::class);
         // Register Google Document AI service as a singleton
         $this->app->singleton(GoogleDocumentAIService::class, function ($app) {
             return new GoogleDocumentAIService($app->make('config')->get('google-document-ai'));

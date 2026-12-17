@@ -25,7 +25,7 @@
                     @method($method)
                 @endisset
                 <div>
-                    <x-label for="cs" value="CS" />
+                    <x-label help="keyword.cs" for="cs" value="CS" />
                     <x-input id="cs" class="block w-full mt-1" type="text" name="cs" :value="old('cs', $keyword->translations['name']['cs'] ?? null)"
                         x-on:change="search = $el.value" required />
                     @error('cs')
@@ -33,7 +33,7 @@
                     @enderror
                 </div>
                 <div>
-                    <x-label for="en" value="EN" />
+                    <x-label help="keyword.en" for="en" value="EN" />
                     <x-input id="en" class="block w-full mt-1" type="text" name="en" :value="old('en', $keyword->translations['name']['en'] ?? null)"
                         x-on:change="search = $el.value" required />
                     @error('en')
@@ -42,7 +42,7 @@
                 </div>
                 <x-alert-similar-names />
                 <div class="required">
-                    <x-label for="category" :value="__('hiko.category')" />
+                    <x-label help="keyword.category" for="category" :value="__('hiko.category')" />
                     <x-select name="category" id="category" class="block w-full mt-1" x-data="ajaxChoices({ url: '{{ route('ajax.keywords.category') }}', element: $el, shouldSort: false })"
                         x-init="initSelect()" required>
                         <option value="">{{ __('hiko.select_category') }}</option>

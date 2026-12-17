@@ -1,14 +1,14 @@
 <div>
     <fieldset id="a-related-resource">
         <legend class="text-lg font-semibold">
-            {{ __('hiko.related_resources') }}
+            {{ __('hiko.related_resources') }} <x-field-help field="letter.related_resources" />
         </legend>
     
         @if (count($resources) > 0)
             @foreach ($resources as $index => $resource)
                 <div wire:key="resource-{{ $index }}" class="p-3 space-y-6 bg-gray-200 shadow">
                     <div class="required">
-                        <x-label for="resource_title-{{ $index }}" :value="__('hiko.name')" />
+                        <x-label help="letter.related_resources.title" for="resource_title-{{ $index }}" :value="__('hiko.name')" />
                         <x-input 
                             wire:model.defer="resources.{{ $index }}.title"
                             name="related_resources[{{ $index }}][title]" 
@@ -16,7 +16,7 @@
                             class="block w-full mt-1" type="text" required />
                     </div>
                     <div>
-                        <x-label for="resource_link-{{ $index }}" value="URL" />
+                        <x-label help="letter.related_resources.link" for="resource_link-{{ $index }}" value="URL" />
                         <x-input 
                             wire:model.defer="resources.{{ $index }}.link"
                             name="related_resources[{{ $index }}][link]" 

@@ -149,3 +149,15 @@ html {
 .profession-identity-group > summary:focus-visible {
     @apply ring-2 ring-inset ring-primary !important;
 }
+
+/* Field guidance is a viewport-positioned tooltip, including inside scrolling forms. */
+.field-help { display: inline-flex; vertical-align: middle; font-weight: normal; }
+.field-help-trigger { display: inline-flex; align-items: center; justify-content: center; color: #475569; padding: 2px; border-radius: 9999px; }
+.field-help-trigger:hover, .field-help-trigger:focus-visible { color: #111827; outline: 2px solid currentColor; outline-offset: 2px; }
+[data-field-help-tooltip] { position: fixed; z-index: 9999; width: max-content; max-width: min(28rem, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow-y: auto; padding: 12px; border-radius: 6px; background: #111827; color: white; box-shadow: 0 4px 12px #0003; white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; font-size: 0.875rem; line-height: 1.5; font-weight: normal; }
+
+/* Extend the sticky save background through the page gutters without horizontal overflow. */
+.field-help-save-bar {
+    box-shadow: 0 0 0 100vmax white;
+    clip-path: inset(0 -100vmax);
+}

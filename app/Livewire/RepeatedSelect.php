@@ -2,12 +2,14 @@
 
 namespace App\Livewire;
 
+use Exception;
 use Livewire\Component;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 
 class RepeatedSelect extends Component
 {
+    public ?string $helpKey = null;
     public $items = [];
     public $fieldLabel;
     public $fieldKey;
@@ -58,7 +60,7 @@ class RepeatedSelect extends Component
         try {
             $response = Http::get(route($this->route, $this->routeParams), ['search' => $search]);
             return $response->json() ?? [];
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return [];
         }
     }

@@ -40,12 +40,12 @@
                         <form class="w-full max-w-sm space-y-1"
                             wire:submit.prevent="edit({{ $image->id }}, Object.fromEntries(new FormData($event.target)))">
                             <div>
-                                <x-label for="description" :value="__('hiko.description')" />
+                                <x-label help="letter.attachments.description" for="description" :value="__('hiko.description')" />
                                 <x-textarea name="description" id="description" class="block w-full mt-1">
                                     {{ $image->getCustomProperty('description') }}</x-textarea>
                             </div>
                             <legend class="font-semibold">
-                                {{ __('hiko.visibility') }}
+                                {{ __('hiko.visibility') }} <x-field-help field="letter.attachments.status" />
                             </legend>
                             <div>
                                 <div>

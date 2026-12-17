@@ -1,4 +1,7 @@
 <x-app-layout :title="$title">
+    @cannot('manage-metadata')
+        <div class="mb-4"><x-field-help-link family="identities" /></div>
+    @endcannot
     <x-success-alert />
     @can('manage-metadata')
         <div class="flex items-center justify-between gap-4 flex-wrap mb-6">
@@ -23,6 +26,7 @@
                     ">
                     {{ __('hiko.export') }}
                 </x-loading-link>
+                <x-field-help-link family="identities" />
                 <x-loading-link href="{{ route('identities.validation') }}">
                     {{ __('hiko.input_control') }}
                 </x-loading-link>

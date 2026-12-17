@@ -1,4 +1,7 @@
 <x-app-layout :title="$title">
+    @cannot('manage-metadata')
+        <div class="mb-4"><x-field-help-link family="professions" /></div>
+    @endcannot
     <x-success-alert />
 
     <!-- Professions Section -->
@@ -20,6 +23,7 @@
                 <x-loading-link href="{{ route('professions.export') }}">
                     {{ __('hiko.export') }}
                 </x-loading-link>
+                <x-field-help-link family="professions" />
                 <x-loading-link href="{{ route('professions.validation') }}">
                     {{ __('hiko.input_control') }}
                 </x-loading-link>

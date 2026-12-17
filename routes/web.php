@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\FieldHelpController;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Redirect;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ImageController;
 use App\Http\Controllers\LetterMediaController;
@@ -77,8 +79,15 @@ use App\Http\Middleware\PrivateMediaResponse;
 
 Route::middleware([InitializeTenancyByDomain::class, 'web'])->group(function () {
     Route::get('/', function () {
-        return redirect()->route('letters');
+        return Redirect::route('letters');
     });
+
+    Route::get('/field-help/{family}', [FieldHelpController::class, 'show'])
+        ->whereIn('family', array_keys(config('field_help')))
+        ->middleware('auth')->name('field-help.show');
+    Route::put('/field-help/{family}', [FieldHelpController::class, 'update'])
+        ->whereIn('family', array_keys(config('field_help')))
+        ->middleware(['auth', 'can:manage-users'])->name('field-help.update');
 
     Route::post('/page-locks/acquire', [PageLockController::class, 'acquire'])
         ->name('page-locks.acquire')
@@ -397,7 +406,7 @@ Route::middleware([InitializeTenancyByDomain::class, 'web'])->group(function () 
             ->middleware(['auth', 'can:view-metadata']);
 
         Route::get('/', function () {
-            return redirect()->route('keywords');
+            return Redirect::route('keywords');
         });
 
         Route::get('create', [KeywordCategoryController::class, 'create'])

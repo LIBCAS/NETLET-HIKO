@@ -1,18 +1,18 @@
 <div>
     <fieldset id="a-related-identity-resource" class="p-4 space-y-3 bg-white rounded-lg shadow-md border border-gray-200" wire:loading.attr="disabled">
         <p class="text-lg font-semibold">
-            {{ __('hiko.related_resources') }}
+            {{ __('hiko.related_resources') }} <x-field-help :field="$helpPrefix . '.related_identity_resources'" />
         </p>
         @foreach ($resources as $resource)
             <div class="space-y-3" wire:key="{{ $loop->index }}">
                 <div class="required">
-                    <x-label for="resource_title-{{ $loop->index }}" :value="__('hiko.name_2')" />
+                    <x-label :help="$helpPrefix . '.related_identity_resources.title'" for="resource_title-{{ $loop->index }}" :value="__('hiko.name_2')" />
                     <x-input wire:model.defer="resources.{{ $loop->index }}.title"
                         name="related_identity_resources[{{ $loop->index }}][title]" id="resource_title-{{ $loop->index }}"
                         :value="$resource['title']" class="block w-full mt-1" type="text" required />
                 </div>
                 <div>
-                    <x-label for="resource_link-{{ $loop->index }}" value="URL" />
+                    <x-label :help="$helpPrefix . '.related_identity_resources.link'" for="resource_link-{{ $loop->index }}" value="URL" />
                     <x-input wire:model.defer="resources.{{ $loop->index }}.link"
                         name="related_identity_resources[{{ $loop->index }}][link]" id="resource_link-{{ $loop->index }}"
                         :value="$resource['link']" class="block w-full mt-1" type="text" type="url" />

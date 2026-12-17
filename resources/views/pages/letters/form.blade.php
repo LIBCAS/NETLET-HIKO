@@ -115,17 +115,17 @@
                     <div>
                         <div class="flex space-x-6">
                             <div>
-                                <x-label for="date_year" :value="__('hiko.year')" />
+                                <x-label help="letter.date_year" for="date_year" :value="__('hiko.year')" />
                                 <x-input id="date_year" class="block w-full mt-1" type="text" name="date_year"
                                     :value="old('date_year', $letter->date_year)" max="{{ date('Y') }}" type="number" />
                             </div>
                             <div>
-                                <x-label for="date_month" :value="__('hiko.month')" />
+                                <x-label help="letter.date_month" for="date_month" :value="__('hiko.month')" />
                                 <x-input id="date_month" class="block w-full mt-1" type="text" name="date_month"
                                     :value="old('date_month', $letter->date_month)" min="0" max="12" type="number" />
                             </div>
                             <div>
-                                <x-label for="date_day" :value="__('hiko.day')" />
+                                <x-label help="letter.date_day" for="date_day" :value="__('hiko.day')" />
                                 <x-input id="date_day" class="block w-full mt-1" type="text" name="date_day"
                                     :value="old('date_day', $letter->date_day)" min="0" max="31" type="number" />
                             </div>
@@ -141,7 +141,7 @@
                         @enderror
                     </div>
                     <div>
-                        <x-label for="date_marked" :value="__('hiko.date_marked')" />
+                        <x-label help="letter.date_marked" for="date_marked" :value="__('hiko.date_marked')" />
                         <x-input id="date_marked" class="block w-full mt-1" type="text" name="date_marked"
                             :value="old('date_marked', $letter->date_marked)" />
                         @error('date_marked')
@@ -149,35 +149,35 @@
                         @enderror
                     </div>
                     <div>
-                        <x-checkbox name="date_uncertain" label="{{ __('hiko.date_uncertain') }}" :checked="boolval(old('date_uncertain', $letter->date_uncertain))" />
+                        <x-checkbox help="letter.date_uncertain" name="date_uncertain" label="{{ __('hiko.date_uncertain') }}" :checked="boolval(old('date_uncertain', $letter->date_uncertain))" />
                     </div>
                     <div>
-                        <x-checkbox name="date_approximate" label="{{ __('hiko.date_approximate') }}"
+                        <x-checkbox help="letter.date_approximate" name="date_approximate" label="{{ __('hiko.date_approximate') }}"
                             :checked="boolval(old('date_approximate', $letter->date_approximate))" />
                     </div>
                     <div>
-                        <x-checkbox name="date_inferred" label="{{ __('hiko.date_inferred') }}" :checked="boolval(old('date_inferred', $letter->date_inferred))" />
+                        <x-checkbox help="letter.date_inferred" name="date_inferred" label="{{ __('hiko.date_inferred') }}" :checked="boolval(old('date_inferred', $letter->date_inferred))" />
                         <small class="block text-gray-600">
                             {{ __('hiko.date_inferred_help') }}
                         </small>
                     </div>
                     <div x-data="{ isRange: {{ var_export(boolval(old('date_is_range', $letter->date_is_range)), true) }} }">
-                        <x-checkbox name="date_is_range" label="{{ __('hiko.date_is_range') }}" x-model="isRange"
+                        <x-checkbox help="letter.date_is_range" name="date_is_range" label="{{ __('hiko.date_is_range') }}" x-model="isRange"
                             :checked="boolval(old('date_is_range', $letter->date_is_range))" />
                         <div class="flex space-x-6">
                             <div x-show="isRange">
-                                <x-label for="range_year" :value="__('hiko.year') . ' 2'" />
+                                <x-label help="letter.range_year" for="range_year" :value="__('hiko.year') . ' 2'" />
                                 <x-input id="range_year" class="block w-full mt-1" type="text" name="range_year"
                                     :value="old('range_year', $letter->range_year)" max="{{ date('Y') }}" type="number" />
                             </div>
                             <div x-show="isRange">
-                                <x-label for="range_month" :value="__('hiko.month') . ' 2'" />
+                                <x-label help="letter.range_month" for="range_month" :value="__('hiko.month') . ' 2'" />
                                 <x-input id="range_month" class="block w-full mt-1" type="text"
                                     name="range_month" :value="old('range_month', $letter->range_month)" min="0" max="12"
                                     type="number" />
                             </div>
                             <div x-show="isRange">
-                                <x-label for="range_day" :value="__('hiko.day') . ' 2'" />
+                                <x-label help="letter.range_day" for="range_day" :value="__('hiko.day') . ' 2'" />
                                 <x-input id="range_day" class="block w-full mt-1" type="text" name="range_day"
                                     :value="old('range_day', $letter->range_day)" min="0" max="31" type="number" />
                             </div>
@@ -193,7 +193,7 @@
                         @enderror
                     </div>
                     <div>
-                        <x-label for="date_note" :value="__('hiko.date_note')" />
+                        <x-label help="letter.date_note" for="date_note" :value="__('hiko.date_note')" />
                         <x-textarea name="date_note" id="date_note" class="block w-full mt-1">
                             {{ old('date_note', $letter->date_note) }}
                         </x-textarea>
@@ -205,24 +205,24 @@
                 <div class="h-1"></div>
                 <fieldset id="a-author" class="space-y-6">
                     <legend class="text-lg font-semibold">
-                        {{ __('hiko.author') }}
+                        {{ __('hiko.author') }} <x-field-help field="letter.authors" />
                     </legend>
                     <livewire:letter-meta-field :items="$selectedAuthors" fieldKey="authors" route="ajax.identities" :extraParams="['localOnly' => true]"
                         :label="__('hiko.author_name')" :fields="[['label' => __('hiko.name_marked'), 'key' => 'marked']]" />
                     <livewire:create-new-item-modal :route="route('identities.create')" :text="__('hiko.modal_new_identity')" />
                     <div>
-                        <x-checkbox name="author_inferred" label="{{ __('hiko.author_inferred') }}"
+                        <x-checkbox help="letter.author_inferred" name="author_inferred" label="{{ __('hiko.author_inferred') }}"
                             :checked="boolval(old('author_inferred', $letter->author_inferred))" />
                         <small class="block text-gray-600">
                             {{ __('hiko.name_inferred_help') }}
                         </small>
                     </div>
                     <div>
-                        <x-checkbox name="author_uncertain" label="{{ __('hiko.author_uncertain') }}"
+                        <x-checkbox help="letter.author_uncertain" name="author_uncertain" label="{{ __('hiko.author_uncertain') }}"
                             :checked="boolval(old('author_uncertain', $letter->author_uncertain))" />
                     </div>
                     <div>
-                        <x-label for="author_note" :value="__('hiko.author_note')" />
+                        <x-label help="letter.author_note" for="author_note" :value="__('hiko.author_note')" />
                         <x-textarea name="author_note" id="author_note" class="block w-full mt-1">
                             {{ old('author_note', $letter->author_note) }}
                         </x-textarea>
@@ -234,7 +234,7 @@
                 <div class="h-1"></div>
                 <fieldset id="a-recipient" class="space-y-6">
                     <legend class="text-lg font-semibold">
-                        {{ __('hiko.recipient') }}
+                        {{ __('hiko.recipient') }} <x-field-help field="letter.recipients" />
                     </legend>
                     <livewire:letter-meta-field :items="$selectedRecipients" fieldKey="recipients" route="ajax.identities" :extraParams="['localOnly' => true]"
                         :label="__('hiko.recipient_name')" :fields="[
@@ -243,18 +243,18 @@
                         ]" />
                     <livewire:create-new-item-modal :route="route('identities.create')" :text="__('hiko.modal_new_identity')" />
                     <div>
-                        <x-checkbox name="recipient_inferred" label="{{ __('hiko.recipient_inferred') }}"
+                        <x-checkbox help="letter.recipient_inferred" name="recipient_inferred" label="{{ __('hiko.recipient_inferred') }}"
                             :checked="boolval(old('recipient_inferred', $letter->recipient_inferred))" />
                         <small class="block text-gray-600">
                             {{ __('hiko.name_inferred_help') }}
                         </small>
                     </div>
                     <div>
-                        <x-checkbox name="recipient_uncertain" label="{{ __('hiko.recipient_uncertain') }}"
+                        <x-checkbox help="letter.recipient_uncertain" name="recipient_uncertain" label="{{ __('hiko.recipient_uncertain') }}"
                             :checked="boolval(old('recipient_uncertain', $letter->recipient_uncertain))" />
                     </div>
                     <div>
-                        <x-label for="recipient_note" :value="__('hiko.recipient_note')" />
+                        <x-label help="letter.recipient_note" for="recipient_note" :value="__('hiko.recipient_note')" />
                         <x-textarea name="recipient_note" id="recipient_note" class="block w-full mt-1">
                             {{ old('recipient_note', $letter->recipient_note) }}
                         </x-textarea>
@@ -266,24 +266,24 @@
                 <div class="h-1"></div>
                 <fieldset id="a-origin" class="space-y-6">
                     <legend class="text-lg font-semibold">
-                        {{ __('hiko.origin') }}
+                        {{ __('hiko.origin') }} <x-field-help field="letter.origins" />
                     </legend>
                     <livewire:letter-meta-field :items="$selectedOrigins" fieldKey="origins" route="ajax.places"
                         :label="__('hiko.name')" :fields="[['label' => __('hiko.name_marked'), 'key' => 'marked']]" />
                     <livewire:create-new-item-modal :route="route('places.create')" :text="__('hiko.modal_new_place')" />
                     <div>
-                        <x-checkbox name="origin_inferred" label="{{ __('hiko.origin_inferred') }}"
+                        <x-checkbox help="letter.origin_inferred" name="origin_inferred" label="{{ __('hiko.origin_inferred') }}"
                             :checked="boolval(old('origin_inferred', $letter->origin_inferred))" />
                         <small class="block text-gray-600">
                             {{ __('hiko.name_inferred_help') }}
                         </small>
                     </div>
                     <div>
-                        <x-checkbox name="origin_uncertain" label="{{ __('hiko.origin_uncertain') }}"
+                        <x-checkbox help="letter.origin_uncertain" name="origin_uncertain" label="{{ __('hiko.origin_uncertain') }}"
                             :checked="boolval(old('origin_uncertain', $letter->origin_uncertain))" />
                     </div>
                     <div>
-                        <x-label for="origin_note" :value="__('hiko.origin_note')" />
+                        <x-label help="letter.origin_note" for="origin_note" :value="__('hiko.origin_note')" />
                         <x-textarea name="origin_note" id="origin_note" class="block w-full mt-1">
                             {{ old('origin_note', $letter->origin_note) }}
                         </x-textarea>
@@ -295,24 +295,24 @@
                 <div class="h-1"></div>
                 <fieldset id="a-destination" class="space-y-6">
                     <legend class="text-lg font-semibold">
-                        {{ __('hiko.destination') }}
+                        {{ __('hiko.destination') }} <x-field-help field="letter.destinations" />
                     </legend>
                     <livewire:letter-meta-field :items="$selectedDestinations" fieldKey="destinations" route="ajax.places"
                         :label="__('hiko.name')" :fields="[['label' => __('hiko.name_marked'), 'key' => 'marked']]" />
                     <livewire:create-new-item-modal :route="route('places.create')" :text="__('hiko.modal_new_place')" />
                     <div>
-                        <x-checkbox name="destination_inferred" label="{{ __('hiko.destination_inferred') }}"
+                        <x-checkbox help="letter.destination_inferred" name="destination_inferred" label="{{ __('hiko.destination_inferred') }}"
                             :checked="boolval(old('destination_inferred', $letter->destination_inferred))" />
                         <small class="block text-gray-600">
                             {{ __('hiko.name_inferred_help') }}
                         </small>
                     </div>
                     <div>
-                        <x-checkbox name="destination_uncertain" label="{{ __('hiko.destination_uncertain') }}"
+                        <x-checkbox help="letter.destination_uncertain" name="destination_uncertain" label="{{ __('hiko.destination_uncertain') }}"
                             :checked="boolval(old('destination_uncertain', $letter->destination_uncertain))" />
                     </div>
                     <div>
-                        <x-label for="destination_note" :value="__('hiko.destination_note')" />
+                        <x-label help="letter.destination_note" for="destination_note" :value="__('hiko.destination_note')" />
                         <x-textarea name="destination_note" id="destination_note" class="block w-full mt-1">
                             {{ old('destination_note', $letter->destination_note) }}
                         </x-textarea>
@@ -327,7 +327,7 @@
                         {{ __('hiko.content_description') }}
                     </legend>
                     <div>
-                        <x-label for="languages" :value="__('hiko.language')" />
+                        <x-label help="letter.languages" for="languages" :value="__('hiko.language')" />
                         <x-select x-data="choices({ element: $el })" x-init="initSelect()" id="languages"
                             class="block w-full mt-1" name="languages[]" multiple>
                             @foreach ($languages as $language)
@@ -341,7 +341,7 @@
                         @enderror
                     </div>
                     <div>
-                        <x-label for="keywords" :value="__('hiko.keywords')" />
+                        <x-label help="letter.keywords" for="keywords" :value="__('hiko.keywords')" />
                         <x-select name="keywords[]" class="block w-full mt-1" id="keywords" x-data="ajaxChoices({ url: '{{ route('ajax.keywords') }}', element: $el })"
                             x-init="initSelect()" multiple>
                             @foreach ($selectedKeywords as $kw)
@@ -354,7 +354,7 @@
                         <livewire:create-new-item-modal :route="route('keywords.create')" :text="__('hiko.modal_new_keyword')" />
                     </div>
                     <div>
-                        <x-label for="abstract_cs" :value="__('hiko.abstract') . ' CS'" />
+                        <x-label help="letter.abstract_cs" for="abstract_cs" :value="__('hiko.abstract') . ' CS'" />
                         <x-textarea name="abstract_cs" id="abstract_cs" class="block w-full mt-1">
                             {{ old('abstract_cs', $letter->translations['abstract']['cs'] ?? '') }}
                         </x-textarea>
@@ -363,7 +363,7 @@
                         @enderror
                     </div>
                     <div>
-                        <x-label for="abstract_en" :value="__('hiko.abstract') . ' EN'" />
+                        <x-label help="letter.abstract_en" for="abstract_en" :value="__('hiko.abstract') . ' EN'" />
                         <x-textarea name="abstract_en" id="abstract_en" class="block w-full mt-1">
                             {{ old('abstract_en', $letter->translations['abstract']['en'] ?? '') }}
                         </x-textarea>
@@ -372,7 +372,7 @@
                         @enderror
                     </div>
                     <div>
-                        <x-label for="incipit" :value="__('hiko.incipit')" />
+                        <x-label help="letter.incipit" for="incipit" :value="__('hiko.incipit')" />
                         <x-textarea name="incipit" id="incipit" class="block w-full mt-1">
                             {{ old('incipit', $letter->incipit) }}
                         </x-textarea>
@@ -381,7 +381,7 @@
                         @enderror
                     </div>
                     <div>
-                        <x-label for="explicit" :value="__('hiko.explicit')" />
+                        <x-label help="letter.explicit" for="explicit" :value="__('hiko.explicit')" />
                         <x-textarea name="explicit" id="explicit" class="block w-full mt-1">
                             {{ old('explicit', $letter->explicit) }}
                         </x-textarea>
@@ -390,7 +390,7 @@
                         @enderror
                     </div>
                     <div>
-                        <x-label for="mentioned" :value="__('hiko.mentioned')" />
+                        <x-label help="letter.mentioned" for="mentioned" :value="__('hiko.mentioned')" />
                         <x-select name="mentioned[]" class="block w-full mt-1" id="mentioned"
                             x-data="ajaxChoices({
                                 url: '{{ route('ajax.identities') }}',
@@ -413,7 +413,7 @@
                         <livewire:create-new-item-modal :route="route('identities.create')" :text="__('hiko.modal_new_identity')" />
                     </div>
                     <div>
-                        <x-label for="people_mentioned_note" :value="__('hiko.people_mentioned_note')" />
+                        <x-label help="letter.people_mentioned_note" for="people_mentioned_note" :value="__('hiko.people_mentioned_note')" />
                         <x-textarea name="people_mentioned_note" id="people_mentioned_note"
                             class="block w-full mt-1">
                             {{ old('people_mentioned_note', $letter->people_mentioned_note) }}
@@ -423,7 +423,7 @@
                         @enderror
                     </div>
                     <div>
-                        <x-label for="notes_private" :value="__('hiko.notes_private')" />
+                        <x-label help="letter.notes_private" for="notes_private" :value="__('hiko.notes_private')" />
                         <x-textarea name="notes_private" id="notes_private" class="block w-full mt-1">
                             {{ old('notes_private', $letter->notes_private) }}
                         </x-textarea>
@@ -432,7 +432,7 @@
                         @enderror
                     </div>
                     <div>
-                        <x-label for="notes_public" :value="__('hiko.notes_public')" />
+                        <x-label help="letter.notes_public" for="notes_public" :value="__('hiko.notes_public')" />
                         <x-textarea name="notes_public" id="notes_public" class="block w-full mt-1">
                             {{ old('notes_public', $letter->notes_public) }}
                         </x-textarea>
@@ -451,7 +451,7 @@
                         {{ __('hiko.copyright') }}
                     </legend>
                     <div>
-                        <x-label for="copyright" :value="__('hiko.copyright')" />
+                        <x-label help="letter.copyright" for="copyright" :value="__('hiko.copyright')" />
                         <x-textarea name="copyright" id="copyright" class="block w-full mt-1">
                             {{ old('copyright', $letter->copyright) }}
                         </x-textarea>
@@ -463,7 +463,7 @@
                 <div class="h-1"></div>
                 <fieldset id="a-status" class="p-3 shadow">
                     <legend class="text-lg font-semibold">
-                        {{ __('hiko.status') }}
+                        {{ __('hiko.status') }} <x-field-help field="letter.status" />
                     </legend>
                     <div>
                         <x-radio name="status" label="{{ __('hiko.draft_letter') }}" value="draft"
@@ -479,7 +479,7 @@
                 </fieldset>
                 <fieldset id="a-approval" class="p-3 shadow mt-4">
                     <legend class="text-lg font-semibold">
-                        {{ __('hiko.approval') }}
+                        {{ __('hiko.approval') }} <x-field-help field="letter.approval" />
                     </legend>
                     @can('delete-metadata')
                         <div>
@@ -538,15 +538,18 @@
                         }
                     }"
                 >
-                    <button
-                        type="button"
-                        class="flex w-full items-center justify-between px-3 py-2 text-left text-lg font-semibold hover:bg-gray-50"
-                        x-on:click="toggleFullTextEditor()"
-                        x-bind:aria-expanded="expanded ? 'true' : 'false'"
-                    >
-                        <span>{{ __('hiko.full_text') }}</span>
-                        <span aria-hidden="true" x-text="expanded ? '−' : '+'"></span>
-                    </button>
+                    <div class="flex items-center pr-3">
+                        <button
+                            type="button"
+                            class="flex w-full items-center justify-between px-3 py-2 text-left text-lg font-semibold hover:bg-gray-50"
+                            x-on:click="toggleFullTextEditor()"
+                            x-bind:aria-expanded="expanded ? 'true' : 'false'"
+                        >
+                            <span>{{ __('hiko.full_text') }}</span>
+                            <span aria-hidden="true" x-text="expanded ? '−' : '+'"></span>
+                        </button>
+                        <x-field-help field="letter.content" />
+                    </div>
                     <div
                         class="space-y-3 border-t border-gray-200 p-3"
                         style="display: none;"

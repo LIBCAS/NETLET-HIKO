@@ -40,10 +40,10 @@
                     :professionLabel="__('hiko.global_profession')"
                     :showCreateProfessionModal="false" />
 
-                <livewire:related-identity-resources :resources="$identity->related_identity_resources" />
+                <livewire:related-identity-resources helpPrefix="global_identity" :resources="$identity->related_identity_resources" />
 
                 <div>
-                    <x-label for="note" :value="__('hiko.note')" />
+                    <x-label help="global_identity.note" for="note" :value="__('hiko.note')" />
                     <x-textarea name="note" id="note" rows="3" class="block w-full mt-1" style="min-height: 90px;">{{ old('note', $identity->note) }}</x-textarea>
                 </div>
 

@@ -6,6 +6,7 @@ use Livewire\Component;
 
 class RelatedNames extends Component
 {
+    public string $helpPrefix = 'identity';
     public $related_names;
 
     public function addItem()

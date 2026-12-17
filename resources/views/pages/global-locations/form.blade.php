@@ -19,7 +19,7 @@
                     @method($method)
                 @endisset
                 <div class="required">
-                    <x-label for="name" :value="__('hiko.name')" />
+                    <x-label help="global_location.name" for="name" :value="__('hiko.name')" />
                     <x-input id="name" class="block w-full mt-1" type="text" name="name" :value="old('name', $location->name)"
                         x-on:change="search = $el.value" required />
                     @error('name')
@@ -28,7 +28,7 @@
                 </div>
                 <x-alert-similar-names />
                 <div class="required">
-                    <x-label for="type" :value="__('hiko.type')" />
+                    <x-label help="global_location.type" for="type" :value="__('hiko.type')" />
                     <x-select id="type" class="block w-full mt-1" name="type" required>
                         @foreach ($types as $type)
                             <option value="{{ $type }}"

@@ -2,9 +2,10 @@
     <x-page-lock scope="global" resource-type="nationalities_admin" :redirect-url="route('letters')" :read-only-on-deny="true" />
     <x-success-alert />
     @if($errors->any()) <div class="mb-4 text-red-600">{{ $errors->first() }}</div> @endif
-    <div class="mb-4 flex flex-wrap align-middle justify-between">
-        <h1 class="mb-4 text-xl font-bold">{{ $title }}</h1>
-        <div class="flex justify-end">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
+        <h1 class="text-xl font-bold">{{ $title }}</h1>
+        <div class="flex items-center justify-end gap-4">
+            <x-field-help-link family="nationalities" />
             <x-loading-link href="{{ route('nationalities.expansions.index') }}">
                 {{ __('hiko.nationality_expansions') }}
             </x-loading-link>
@@ -14,8 +15,8 @@
         <table class="w-full text-sm text-left">
             <thead class="border-b border-gray-200 bg-gray-50 text-gray-700">
                 <tr>
-                    <th scope="col" class="px-4 py-3 font-semibold">{{ __('hiko.nationality_cs') }}</th>
-                    <th scope="col" class="px-4 py-3 font-semibold">{{ __('hiko.nationality_en') }}</th>
+                    <th scope="col" class="px-4 py-3 font-semibold">{{ __('hiko.nationality_cs') }} <x-field-help field="nationality.cs" /></th>
+                    <th scope="col" class="px-4 py-3 font-semibold">{{ __('hiko.nationality_en') }} <x-field-help field="nationality.en" /></th>
                     <th scope="col" class="w-28 px-4 py-3 text-center font-semibold">{{ __('hiko.action') }}</th>
                 </tr>
             </thead>

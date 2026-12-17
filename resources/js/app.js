@@ -1,3 +1,5 @@
+import './src/fieldHelp';
+import './src/pageLocks';
 import './src/select';
 import './src/exportUrl';
 import './src/identityForm';

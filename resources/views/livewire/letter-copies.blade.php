@@ -1,12 +1,12 @@
 <div>
     <fieldset id="a-copies" class="space-y-6" wire:loading.attr="disabled">
         <legend class="text-lg font-semibold">
-            {{ __('hiko.manifestation_location') }}
+            {{ __('hiko.manifestation_location') }} <x-field-help field="letter.copies" />
         </legend>
         @foreach ($copies as $index => $item)
             <div class="p-3 space-y-6 bg-gray-200 shadow" wire:key="copy-item-{{ $index }}">
                 <div>
-                    <x-label for="preservation_{{ $index }}" :value="__('hiko.preservation')" />
+                    <x-label help="letter.copies.preservation" for="preservation_{{ $index }}" :value="__('hiko.preservation')" />
                     <x-select wire:model.defer="copies.{{ $index }}.preservation"
                         name="copies[{{ $index }}][preservation]" id="preservation_{{ $index }}"
                         class="block w-full mt-1">
@@ -21,7 +21,7 @@
                     </x-select>
                 </div>
                 <div>
-                    <x-label for="type_{{ $index }}" :value="__('hiko.doc_type')" />
+                    <x-label help="letter.copies.type" for="type_{{ $index }}" :value="__('hiko.doc_type')" />
                     <x-select wire:model.defer="copies.{{ $index }}.type" id="type_{{ $index }}"
                         name="copies[{{ $index }}][type]" class="block w-full mt-1">
                         <option value="">
@@ -35,8 +35,8 @@
                     </x-select>
                 </div>
                 <div>
-                    <x-label for="copy_{{ $index }}" :value="__('hiko.doc_mode')" />
-                    <x-select wire:model.defer="copies.{{ $index }}.copy" id="doc_mode_{{ $index }}"
+                    <x-label help="letter.copies.copy" for="copy_{{ $index }}" :value="__('hiko.doc_mode')" />
+                    <x-select wire:model.defer="copies.{{ $index }}.copy" id="copy_{{ $index }}"
                         name="copies[{{ $index }}][copy]" class="block w-full mt-1">
                         <option value="">
                             ---
@@ -49,21 +49,21 @@
                     </x-select>
                 </div>
                 <div>
-                    <x-label for="manifestation_notes_{{ $index }}" :value="__('hiko.manifestation_notes')" />
+                    <x-label help="letter.copies.manifestation_notes" for="manifestation_notes_{{ $index }}" :value="__('hiko.manifestation_notes')" />
                     <x-textarea wire:model.defer="copies.{{ $index }}.manifestation_notes"
                         name="copies[{{ $index }}][manifestation_notes]"
                         id="manifestation_notes_{{ $index }}" class="block w-full mt-1">
                     </x-textarea>
                 </div>
                 <div>
-                    <x-label for="l_number_{{ $index }}" :value="__('hiko.l_number')" />
+                    <x-label help="letter.copies.l_number" for="l_number_{{ $index }}" :value="__('hiko.l_number')" />
                     <x-input wire:model.defer="copies.{{ $index }}.l_number"
                         name="copies[{{ $index }}][l_number]" id="l_number_{{ $index }}"
                         class="block w-full mt-1" type="text" />
                 </div>
 
                 <div>
-                    <x-label for="repository_{{ $index }}" :value="__('hiko.repository')" />
+                    <x-label help="letter.copies.repository" for="repository_{{ $index }}" :value="__('hiko.repository')" />
                     @php
                         $repoVal = is_array($item['repository'] ?? null) ? ($item['repository']['value'] ?? '') : ($item['repository'] ?? '');
                         $repoLabel = is_array($item['repository'] ?? null) ? ($item['repository']['label'] ?? '') : ($item['repository'] ?? '');
@@ -88,7 +88,7 @@
                             <div class="relative">
                                 <input
                                     type="text"
-                                    x-ref="searchInput"
+                                    id="repository_{{ $index }}" x-ref="searchInput"
                                     x-model="searchQuery"
                                     x-on:click="openDropdown"
                                     x-on:input="openDropdown"
@@ -157,7 +157,7 @@
                 </div>
 
                 <div>
-                    <x-label for="archive_{{ $index }}" :value="__('hiko.archive')" />
+                    <x-label help="letter.copies.archive" for="archive_{{ $index }}" :value="__('hiko.archive')" />
                     @php
                         $archVal = is_array($item['archive'] ?? null) ? ($item['archive']['value'] ?? '') : ($item['archive'] ?? '');
                         $archLabel = is_array($item['archive'] ?? null) ? ($item['archive']['label'] ?? '') : ($item['archive'] ?? '');
@@ -182,7 +182,7 @@
                             <div class="relative">
                                 <input
                                     type="text"
-                                    x-ref="searchInput"
+                                    id="archive_{{ $index }}" x-ref="searchInput"
                                     x-model="searchQuery"
                                     x-on:click="openDropdown"
                                     x-on:input="openDropdown"
@@ -251,7 +251,7 @@
                 </div>
 
                 <div>
-                    <x-label for="collection_{{ $index }}" :value="__('hiko.collection')" />
+                    <x-label help="letter.copies.collection" for="collection_{{ $index }}" :value="__('hiko.collection')" />
                     @php
                         $collVal = is_array($item['collection'] ?? null) ? ($item['collection']['value'] ?? '') : ($item['collection'] ?? '');
                         $collLabel = is_array($item['collection'] ?? null) ? ($item['collection']['label'] ?? '') : ($item['collection'] ?? '');
@@ -276,7 +276,7 @@
                             <div class="relative">
                                 <input
                                     type="text"
-                                    x-ref="searchInput"
+                                    id="collection_{{ $index }}" x-ref="searchInput"
                                     x-model="searchQuery"
                                     x-on:click="openDropdown"
                                     x-on:input="openDropdown"
@@ -345,13 +345,13 @@
                 </div>
 
                 <div>
-                    <x-label for="signature_{{ $index }}" :value="__('hiko.signature')" />
+                    <x-label help="letter.copies.signature" for="signature_{{ $index }}" :value="__('hiko.signature')" />
                     <x-input wire:model.defer="copies.{{ $index }}.signature"
                         name="copies[{{ $index }}][signature]" id="signature_{{ $index }}"
                         class="block w-full mt-1" type="text" />
                 </div>
                 <div>
-                    <x-label for="location_note_{{ $index }}" :value="__('hiko.location_note')" />
+                    <x-label help="letter.copies.location_note" for="location_note_{{ $index }}" :value="__('hiko.location_note')" />
                     <x-textarea wire:model.defer="copies.{{ $index }}.location_note"
                         name="copies[{{ $index }}][location_note]" id="location_note_{{ $index }}"
                         class="block w-full mt-1">
