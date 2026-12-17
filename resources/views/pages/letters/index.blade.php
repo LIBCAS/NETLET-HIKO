@@ -12,7 +12,7 @@
             <livewire:filters-button />
         </div>
         <div class="flex w-full justify-between">
-            <div class="flex gap-4">
+            <div class="flex flex-wrap items-center self-start gap-x-4 gap-y-2">
                 <x-dropdown label="{{ __('hiko.export') }}" class="font-semibold" :alignRight="false">
                     <div class="py-1 bg-white ring-1 ring-black ring-opacity-5">
                         <x-loading-link
