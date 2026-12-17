@@ -23,6 +23,21 @@ use Tests\TestCase;
 
 class NationalityTest extends TestCase
 {
+    public function test_bilingual_selector_labels_follow_locale_and_keep_same_czech_names_distinct(): void
+    {
+        $first = Nationality::create(['name' => ['cs' => 'historická', 'en' => 'Historical']]);
+        $second = Nationality::create(['name' => ['cs' => 'historická', 'en' => 'Regional']]);
+
+        app()->setLocale('cs');
+        $this->assertSame('historická / Historical', $first->bilingualLabel());
+        $this->assertSame('historická / Regional', $second->bilingualLabel());
+
+        app()->setLocale('en');
+        $this->assertSame('Historical / historická', $first->bilingualLabel());
+        $this->assertSame('Regional / historická', $second->bilingualLabel());
+        $this->assertNotSame($first->id, $second->id);
+    }
+
     protected function setUp(): void
     {
         parent::setUp();

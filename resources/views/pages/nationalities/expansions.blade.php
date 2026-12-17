@@ -20,7 +20,7 @@
                         aria-describedby="{{ $side }}_nationality_error">
                         <option value="">—</option>
                         @foreach($nationalities as $item)
-                            <option value="{{ $item->id }}" @selected(old($side . '_nationality_id') == $item->id)>{{ $item->name }}</option>
+                            <option value="{{ $item->id }}" @selected(old($side . '_nationality_id') == $item->id)>{{ $item->bilingualLabel() }}</option>
                         @endforeach
                     </x-select>
                     <span id="{{ $side }}_nationality_error" class="block text-sm text-red-600" role="alert">
@@ -34,7 +34,7 @@
         <ul class="divide-y rounded border bg-white">
             @foreach($expansions as $expansion)
                 <li class="flex items-center justify-between gap-4 px-4 py-2">
-                    <span>{{ $catalogue[$expansion->source_nationality_id]->name }} → {{ $catalogue[$expansion->target_nationality_id]->name }}</span>
+                    <span>{{ $catalogue[$expansion->source_nationality_id]->bilingualLabel() }} → {{ $catalogue[$expansion->target_nationality_id]->bilingualLabel() }}</span>
                     <form method="POST" action="{{ route('nationalities.expansions.destroy', [$expansion->source_nationality_id, $expansion->target_nationality_id]) }}">
                         @csrf @method('DELETE')
                         <button type="submit" class="inline-flex h-9 w-9 items-center justify-center rounded-md text-red-600 hover:bg-red-50 focus:ring-2 focus:ring-red-500 focus:ring-offset-2"

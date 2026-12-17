@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Collator;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\Translatable\HasTranslations;
 use OpenApi\Attributes as OA;
@@ -19,10 +21,17 @@ class Nationality extends Model
     protected $fillable = ['name'];
     public $translatable = ['name'];
 
-    public static function orderedForLocale(): \Illuminate\Database\Eloquent\Collection
+    public function bilingualLabel(): string
+    {
+        $locales = app()->getLocale() === 'en' ? ['en', 'cs'] : ['cs', 'en'];
+
+        return implode(' / ', array_map(fn ($locale) => $this->getTranslation('name', $locale, false), $locales));
+    }
+
+    public static function orderedForLocale(): Collection
     {
         $locale = app()->getLocale();
-        $collator = new \Collator($locale);
+        $collator = new Collator($locale);
 
         return static::all()->sort(function (self $left, self $right) use ($collator, $locale) {
             $order = $collator->compare($left->getTranslation('name', $locale), $right->getTranslation('name', $locale));
