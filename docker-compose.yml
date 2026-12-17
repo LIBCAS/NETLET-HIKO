@@ -24,8 +24,11 @@ services:
             - mysql
 
     mysql:
-        image: mysql:8.0
+        image: mariadb:11.4.14
         container_name: hiko_mysql_db
+        command:
+            - --character-set-server=utf8mb4
+            - --collation-server=utf8mb4_uca1400_ai_ci
         environment:
             MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
             MYSQL_DATABASE: ${DB_DATABASE}
